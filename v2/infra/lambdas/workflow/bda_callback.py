@@ -14,6 +14,19 @@ sfn = boto3.client("stepfunctions")
 
 SUCCESS = "Bedrock Data Automation Job Succeeded"
 
+# Initial documents and each additional-document batch resume their own workflow independently.
+# Static SQL per (status, batched) so no query text is built at runtime.
+_COUNT_SQL = {
+    ("RUNNING", True): "SELECT count(*) AS n FROM claim_documents "
+    "WHERE claim_id = :c AND bda_status = 'RUNNING' AND batch_id = :b",
+    ("RUNNING", False): "SELECT count(*) AS n FROM claim_documents "
+    "WHERE claim_id = :c AND bda_status = 'RUNNING' AND batch_id IS NULL",
+    ("FAILED", True): "SELECT count(*) AS n FROM claim_documents "
+    "WHERE claim_id = :c AND bda_status = 'FAILED' AND batch_id = :b",
+    ("FAILED", False): "SELECT count(*) AS n FROM claim_documents "
+    "WHERE claim_id = :c AND bda_status = 'FAILED' AND batch_id IS NULL",
+}
+
 
 def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     detail = event.get("detail") or {}
@@ -35,13 +48,8 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
 
     claim_id = doc["claim_id"]
     batch_id = doc.get("batch_id")
-    # Initial documents and each additional-document batch resume their own workflow independently.
-    scope = "AND batch_id = :b" if batch_id else "AND batch_id IS NULL"
     scope_params = {"c": claim_id} | ({"b": batch_id} if batch_id else {})
-    pending = db.query_one(
-        f"SELECT count(*) AS n FROM claim_documents WHERE claim_id = :c AND bda_status = 'RUNNING' {scope}",
-        scope_params,
-    )
+    pending = db.query_one(_COUNT_SQL[("RUNNING", bool(batch_id))], scope_params)
     if pending and int(pending["n"]) > 0:
         return {"claim_id": claim_id, "waiting": int(pending["n"])}
 
@@ -67,10 +75,7 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
         )
     if not token_row:
         return {"claim_id": claim_id, "already_resumed": True}
-    failed = db.query_one(
-        f"SELECT count(*) AS n FROM claim_documents WHERE claim_id = :c AND bda_status = 'FAILED' {scope}",
-        scope_params,
-    )
+    failed = db.query_one(_COUNT_SQL[("FAILED", bool(batch_id))], scope_params)
     token = token_row["bda_task_token"]
     try:
         if failed and int(failed["n"]) > 0:

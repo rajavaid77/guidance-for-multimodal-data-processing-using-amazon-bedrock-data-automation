@@ -66,7 +66,7 @@ editable diagram: [`c_agentic_claims_mvp_architecture.drawio`](../assets/archite
 | `web/` | React + Vite + Amplify UI single-page app (provider and examiner areas) |
 | `db/` | Aurora PostgreSQL schema and demo seed data |
 | `blueprints/` | BDA custom blueprints |
-| `scripts/` | `create_user.sh`, `load_policy_docs.sh`, `smoke_test.py` |
+| `scripts/` | `create_user.sh`, `load_policy_docs.sh` |
 
 ## Prerequisites
 
@@ -125,15 +125,6 @@ cd v2/scripts
    While the claim is in progress (or the examiner pended it), **Add documents** uploads up to 10 more files. The page
    refreshes itself (every 5 s while something is processing, every 15 s while awaiting an examiner) and shows the
    stage of the upload batch.
-
-To exercise the whole backend without the UI:
-
-```bash
-python3 scripts/smoke_test.py            # needs operator credentials with lambda:InvokeFunction
-```
-
-The smoke test first checks that every API route returns **401** to anonymous callers. It then submits sample 1,
-waits for the agent recommendation, approves it as an examiner, and checks the final status.
 
 ## Security notes
 
