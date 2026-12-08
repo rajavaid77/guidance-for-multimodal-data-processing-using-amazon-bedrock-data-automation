@@ -349,11 +349,11 @@ To Customize the action group API schema:
 #### Update stack resources
 The `claims-review` stack has the following main source code files associated with it - 
 
-- `deployment/stacks/claims_review_stack/agent.py` - The top-level `claims-review` stack that creates bedrock agent resources and uses custom construct to create and configure other related resources include the bedrock knowledge base, vector store, the aurora databaseand BDA automation.
+- `deployment/stacks/claims_review_stack/agent.py` - The top-level `claims-review` stack that creates Amazon Bedrock Agents resources and uses custom construct to create and configure other related resources include the Amazon Bedrock Knowledge Bases knowledge base, vector store, the Amazon Aurora database and Amazon Bedrock Data Automation (BDA).
 
 - `deployment/stacks/claims_review_stack/vector_store.py` - Vector store resources include OpenSearch Serverless collection and a Custom resource lambda function to create the vector index for the claims EoC knowledge base
 
-- `deployment/stacks/claims_review_stack/knowledge_base.py` - A construct encapsulating resources required for the bedrock knowledge base including datasource buckets, datasources, the knowledge base itself and KB logging configuration
+- `deployment/stacks/claims_review_stack/knowledge_base.py` - A construct encapsulating resources required for the Amazon Bedrock Knowledge Bases knowledge base including datasource buckets, datasources, the knowledge base itself and KB logging configuration
 
 
 - `deployment/stacks/claims_review_stack/document_automation.py` - A construct encapsulating resources related to Amazon Bedrock Data Automation, include the input/output s3 buckets, lambda function to invoke bda for insights
@@ -369,7 +369,7 @@ The `claims-review` stack has the following main source code files associated wi
   
   - `deployment/lambda/claims_review/invoke_data_automation` - function to trigger the BDA insight job after a new claim form is submitted
 
-  - `deployment/lambda/claims_review/invoke_verification` - function to trigger claims review bedrock agent after the BDA insight job is completed and claim form data extracted output is available.
+  - `deployment/lambda/claims_review/invoke_verification` - function to trigger claims review Amazon Bedrock agent after the BDA insight job is completed and claim form data extracted output is available.
 
   - `deployment/lambda/claims_review/manage_schema` - function to create/update Aurora database schema as part of CDK deployment 
 
