@@ -10,7 +10,7 @@ analytics beyond exact match, pricing, RFI letters, EOB/835 generation, appeals.
 
 ## Architecture Diagram
 
-![MVP architecture](../../assets/architectures/c_agentic_claims_mvp_architecture.png)
+![Provider upload, BDA extraction, AgentCore agent validation, then examiner approval in the MVP](../../assets/architectures/c_agentic_claims_mvp_architecture.png)
 
 Editable source: [`c_agentic_claims_mvp_architecture.drawio`](../../assets/architectures/c_agentic_claims_mvp_architecture.drawio). Simplified Mermaid version:
 

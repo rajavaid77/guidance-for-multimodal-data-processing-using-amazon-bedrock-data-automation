@@ -135,7 +135,7 @@ To validate that your AWS CloudFormation stack deployed successfully, follow the
 2. Navigate to the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation) by searching for AWS CloudFormation in the search bar at the top of the AWS Management Console page and choose `CloudFormation` in the results.
 3. From the `AWS CloudFormation` in the `Stacks` list, look for a stack with Stack name `claims-review`. Validate that the status shows 'CREATE_COMPLETE'
 
-![Stack_create_complete][screenshot_stack_create_complete]
+![CloudFormation Stacks page with claims-review CREATE_COMPLETE and CDKToolkit UPDATE_COMPLETE][screenshot_stack_create_complete]
 
 Alternatively, you can use the AWS CLI
 

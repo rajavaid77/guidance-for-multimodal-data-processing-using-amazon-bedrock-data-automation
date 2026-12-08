@@ -28,23 +28,23 @@ Run the following commands to add each of the EoC documents to Amazon S3 and sta
 ```
 
 The output shows the Ingestion process starting and completing.
-![Claims EoC Ingestion][screenshot_claims_eoc_ingestion]
+![Terminal output showing document upload, datasource sync, and two ingestion jobs COMPLETE][screenshot_claims_eoc_ingestion]
 
 ## Accessing the Insurance EoC Knowledge Base
 
 In this step, use the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock) to view and access the Insurance EoC Knowledge Base and to issue prompts.
 
 1. Open the Amazon Bedrock Console and choose `Knowledge Bases` under `Builder Tools` in the sidebar to navigate to the Knowledge Bases view
-![Navigate to Knowledge Base Page][screenshot_view_kb]
+![Bedrock console navigation pane with Knowledge Bases circled under Builder tools][screenshot_view_kb]
 
 2. In the Knowledge Bases view, select the Knowledge Base named `claims-eoc-kb` and choose `Test Knowledge Base`
-![Test Knowledge Base][screenshot_test_kb]
+![Knowledge Bases page listing claims-eoc-kb as Available, Test Knowledge Base button highlighted][screenshot_test_kb]
 
 3. In the `Test Knowledge Base` pane on the right side of the page, Choose Select model, select a model of choice from the available models and Choose Apply.
 
 > [!Note]
 > Choose the model of your choice and follow the model provider's Acceptable Use Policy. Results will vary based on the foundational model chosen
-![Select Mode to Test Knowledge Base][screenshot_select_model]
+![Select model dialog with Amazon Nova Pro and the US Nova Pro inference profile chosen][screenshot_select_model]
 
 
 4. With the model selected, we are ready to test our Claims Evidence of Coverage knowledge base. You can ask a question in natural language to retrieve relevant response. For example
@@ -52,11 +52,11 @@ In this step, use the [Amazon Bedrock console](https://console.aws.amazon.com/be
  ```
   What are the treatments covered under the Premium Plan?
  ```
-![Ask KB][screenshot_ask_kb]
+![Test Knowledge Base panel using Nova Pro with a question about treatments covered under the Premium Plan][screenshot_ask_kb]
 
 5. The Knowledge base retrieves the relevant EoC document for the Premium plan and responds to the question
 
-    ![KB_Response][screenshot_kb_response]
+    ![Test Knowledge Base response listing mental health treatments covered under the Premium Plan][screenshot_kb_response]
 
 
 ## Processing a Medical Insurance Claim
@@ -72,7 +72,7 @@ We can use the claims-cli again to do this. A few sample claims forms are availa
  ```
 When the form is successfully uploaded, the cli outputs a success message with a unique `claim reference id`
 
-![Claim Submitted][screenshot_claim_submitted]
+![Terminal output: claim form submitted, with the claim reference redacted][screenshot_claim_submitted]
 
 2. Wait for a few minutes and check the claim output using the cli.<a name=step2_claimreview></a>
  Keep a note of the `claim-reference-id` in the output 
@@ -86,7 +86,7 @@ An example output (screenshot below) of the command lists the summary of the aut
 > [!Note]
 > Results will vary based on the foundational model chosen
 
-![Claims Output][screenshot_claims_review_output]
+![Terminal output of the claim review summary for FakeHealth Plus with status ADJUDICATOR_REVIEW][screenshot_claims_review_output]
 
 
  3. We can also look at available claim reference ids using the cli

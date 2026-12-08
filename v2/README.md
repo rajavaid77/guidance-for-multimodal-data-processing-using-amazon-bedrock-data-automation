@@ -5,7 +5,7 @@ Multi-agent claims review for CMS-1500 professional claims and their supporting 
 (Runtime, Gateway, Identity, Memory, Observability). It runs as a separate stack next to the original `claims-review`
 guidance in `../deployment` and shares nothing with it.
 
-![Architecture](../assets/architectures/c_agentic_claims_mvp_architecture.png)
+![Agentic claims MVP: portal upload, Step Functions, BDA, AgentCore agents, Aurora, examiner review](../assets/architectures/c_agentic_claims_mvp_architecture.png)
 
 Design: [`deployment/docs/c_agentic_claims_01_mvp_design.md`](../deployment/docs/c_agentic_claims_01_mvp_design.md) ·
 editable diagram: [`c_agentic_claims_mvp_architecture.drawio`](../assets/architectures/c_agentic_claims_mvp_architecture.drawio)
