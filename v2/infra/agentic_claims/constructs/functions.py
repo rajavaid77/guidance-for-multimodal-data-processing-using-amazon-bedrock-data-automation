@@ -32,9 +32,9 @@ def build_boto3_layer() -> str:
     # Argument lists are fixed at build time: the interpreter path, a PATH-resolved uv, and module-level
     # constant paths. shell=False (list form), so no shell parsing or injection is possible.
     if uv:
-        subprocess.run([uv, "pip", *args, "--python", sys.executable], check=True)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
+        subprocess.run([uv, "pip", *args, "--python", sys.executable], check=True)  # nosec B603  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
     else:
-        subprocess.run([sys.executable, "-m", "pip", *args, "--no-cache-dir"], check=True)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
+        subprocess.run([sys.executable, "-m", "pip", *args, "--no-cache-dir"], check=True)  # nosec B603  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
     marker.write_text(LAYER_REQ.read_text())
     return str(LAYER_BUILD)
 

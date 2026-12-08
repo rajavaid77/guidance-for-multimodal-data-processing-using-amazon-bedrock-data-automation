@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `claims-review` is an AWS CDK stack that sets up an Amazon Bedrock agentic architecture to automate the processing and review of medical insurance claim forms using Amazon Bedrock Data Automation.
+The `claims-review` is an AWS CDK stack that sets up an Amazon Bedrock agentic architecture to automate the processing and review of medical insurance claim forms using Amazon Bedrock Data Automation (BDA).
 
 
 ## Prerequisites
@@ -21,7 +21,7 @@ For more details see [How Amazon Bedrock Agents works](https://docs.aws.amazon.c
 
 ### Choosing a Model or an Inference Profile
 
-**When choosing a model please follow the model provider acceptable end user policy**
+**When choosing a model, follow the model provider's Acceptable Use Policy**
 
 #### Model Support By Feature and By Region
 
@@ -84,7 +84,7 @@ You can use a cross region inference profile in place of a foundation model to r
 
    ```
 
-6. Go to the `layer` directory and install lambda layer dependencies into the `python` subdirectory:
+6. Go to the `layer` directory and install AWS Lambda layer dependencies into the `python` subdirectory:
    
    ```
    cd lambda/claims_review/layer/
@@ -92,7 +92,7 @@ You can use a cross region inference profile in place of a foundation model to r
    cd ../../..
 
    ```
-7. Deploy the stack: <a name="deploy-the-stack"></a>. Please use a foundation model and inference profile of your choice for this step. See [Select a Foundation Model](#select-a-foundation-model-to-use-with-bedrock-agent)
+7. Deploy the stack: <a name="deploy-the-stack"></a>. Use a foundation model and inference profile of your choice for this step. See [Select a Foundation Model](#select-a-foundation-model-to-use-with-bedrock-agent)
 
    
    Specify a foundation model
@@ -130,9 +130,9 @@ You can use a cross region inference profile in place of a foundation model to r
 
 
 ## Deployment Validation
-To validate that your AWS CloudFormation stack
-1. Log in to your personal AWS account in the AWS Console.
-2. Navigate to the to the `AWS CloudFormation` Console by searching for AWS CloudFormation in the search bar at the top of the AWS Console page and Choose on `CloudFormation` in the results.
+To validate that your AWS CloudFormation stack deployed successfully, follow these steps:
+1. Log in to your personal AWS account in the [AWS Management Console](https://console.aws.amazon.com/).
+2. Navigate to the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation) by searching for AWS CloudFormation in the search bar at the top of the AWS Management Console page and choose `CloudFormation` in the results.
 3. From the `AWS CloudFormation` in the `Stacks` list, look for a stack with Stack name `claims-review`. Validate that the status shows 'CREATE_COMPLETE'
 
 ![Stack_create_complete][screenshot_stack_create_complete]
@@ -152,13 +152,12 @@ Alternatively, you can use the AWS CLI
 
 ## Running the Guidance
 See the [Claims Review Run Flow](./b_claims_review_02_run_flow.md) for steps to run the claims review application
-### 
 
 ## Security
 
 The stack enforces the following security measures:
 
-- The Bedrock Agent's Resource Role has the minimum permissions required to access the Foundation Model and invoke the Lambda function.
+- The resource role for the Amazon Bedrock agent has the minimum permissions required to access the Foundation Model and invoke the Lambda function.
 - The Lambda function's execution role has the basic execution permissions.
 - The Lambda function is granted permission to be invoked by the Bedrock Agent.
 
@@ -172,7 +171,7 @@ The stack enforces the following security measures:
 - Check the CloudFormation console for detailed error messages
 
 #### `--app is required either in command-line, in cdk.json or in ~/.cdk.json`
-Ensure you're in the right directory when running `cdk deploy`. see [Step 1](#deployment-directory)
+Ensure you're in the right directory when running `cdk deploy`. see [Step 2](#deployment-directory)
 
 ### Runtime Issues:
 
@@ -199,42 +198,42 @@ The stack sets up the following key AWS resources:
 - Claims Submission Bucket - Used to store incoming CMS 1500 claim forms
   - bucket name prefix `claims-review-bdaclaimsreviewbucket`
 
-- EventBridge Rule - To capture the event when a new claims form is submitted and stored in the Claims Submission Bucket
+- Amazon EventBridge Rule - To capture the event when a new claims form is submitted and stored in the Claims Submission Bucket
   - Rule name prefix `claims-review-bdaonclaimsubmission`
 
 - Invoke Data Automation Lambda Function - A Lambda function to trigger Bedrock Data Automation job that gathers insights from the claims form.
   - Function Name Prefix `claims-review-bdainvokedataautomation`
 
-- EventBridge Rule - To capture the event when a the BDA insight job is completed. The rules has a target Lambda function that then triggers Bedrock Agent
+- EventBridge Rule - To capture the event when the BDA insight job is completed. The rule has a target Lambda function that then triggers Bedrock Agent
   - Rule name prefix `claims-review-bdadataautomationcompleted`
 
 - Invoke Claim Verification Lambda Function - A Lambda function to trigger Bedrock Agent to a prompt to start claim verification steps.
   - Function Name Prefix `claims-review-bdainvokeverification`
 
 - Bedrock Agent to review claims
-  - Agent Nae `claims-review-agent`
+  - Agent Name `claims-review-agent`
 
 - Bedrock Knowledge Base to store Claims Evidence of Coverage (EoC) documents for the various Insurance plans
   - Knowledge Base Name `claims-eoc-kb`
 
-- OpenSearch Serverless Collection/Index to serve as vector store for the EoC documents embeddings
+- Amazon OpenSearch Serverless Collection/Index to serve as vector store for the EoC documents embeddings
   - Collection Name `claims-vector-store`
   - Index Name `claims_eoc_index`
   
 - Custom resource with Lambda function to create OpenSearch vector index 
   - function name prefix `claims-review-vectorstorecreatevectorindex`
 
-- Aurora PostgreSQL Serverless Database
+- Amazon Aurora PostgreSQL Serverless Database
   - cluster name prefix `claims-review-auroraaurorapostgrescluster`
   - database name `claimdatabase`
 
 - Custom resource with Lambda function to create initial claims database schema and sample data
   - function name prefix `claims-review-auroraSchemaExecutor`
 
-- S3 Bucket to store Claims EoC documents
+- Amazon S3 Bucket to store Claims EoC documents
   - bucket name prefix `claims-review-claimseockbclaimseockbdatasource`
 
-- EventBridge rule to match event when Claim EoC documents are added/updated. The rule triggers the lambda function to start ingestion job
+- EventBridge rule to match event when Claim EoC documents are added/updated. The rule triggers the Lambda function to start ingestion job
   - rule name prefix `claims-review-claimseockbons3objectcreateupdaterule`
 
 - Lambda Function to trigger datasource Sync for Claims EoC Knowledge Base
@@ -329,7 +328,7 @@ The prompt instruction used to create the agent is in the `deployment/stacks/cla
 To Customize the agent instruction: 
 1. Update the text set to variable `claims_review_agent_instruction`
 2. save the changes
-3. deploy the stack again using instructions in [6. Deploy the stack](#deploy-the-stack)
+3. deploy the stack again using instructions in [7. Deploy the stack](#deploy-the-stack)
 
 #### Manage Action Group schema 
 - The action group API schema used for the agent action group is in  `deployment/stacks/claims_review_stack/schemas/claims_review_openapi.json`
@@ -338,25 +337,25 @@ To Customize the agent instruction:
 
 To Customize the action group API schema:
 1. Update the api schema in the file using OpenAPI 3.0 format
-2. If necessary, make changes to the action group labmda function. 
+2. If necessary, make changes to the action group Lambda function. 
 3. Make necessary changes to the database schema
-3. Save all the changes
-4. Deploy the stack again using instructions in [6. Deploy the stack](#deploy-the-stack)
+4. Save all the changes
+5. Deploy the stack again using instructions in [7. Deploy the stack](#deploy-the-stack)
 
 > [!Important]
->In case of breaking/incompatible changes to the database schema, it might be neccesary to delete and redeploy the stack. Follow the steps in [Cleanup](#cleanup) and [6. Deploy the stack](#deploy-the-stack)
+>In case of breaking/incompatible changes to the database schema, it might be necessary to delete and redeploy the stack. Follow the steps in [Cleanup](#cleanup) and [7. Deploy the stack](#deploy-the-stack)
 
 #### Update stack resources
 The `claims-review` stack has the following main source code files associated with it - 
 
 - `deployment/stacks/claims_review_stack/agent.py` - The top-level `claims-review` stack that creates Amazon Bedrock Agents resources and uses custom construct to create and configure other related resources include the Amazon Bedrock Knowledge Bases knowledge base, vector store, the Amazon Aurora database and Amazon Bedrock Data Automation (BDA).
 
-- `deployment/stacks/claims_review_stack/vector_store.py` - Vector store resources include OpenSearch Serverless collection and a Custom resource lambda function to create the vector index for the claims EoC knowledge base
+- `deployment/stacks/claims_review_stack/vector_store.py` - Vector store resources include OpenSearch Serverless collection and a Custom resource Lambda function to create the vector index for the claims EoC knowledge base
 
 - `deployment/stacks/claims_review_stack/knowledge_base.py` - A construct encapsulating resources required for the Amazon Bedrock Knowledge Bases knowledge base including datasource buckets, datasources, the knowledge base itself and KB logging configuration
 
 
-- `deployment/stacks/claims_review_stack/document_automation.py` - A construct encapsulating resources related to Amazon Bedrock Data Automation, include the input/output s3 buckets, lambda function to invoke bda for insights
+- `deployment/stacks/claims_review_stack/document_automation.py` - A construct encapsulating resources related to Amazon Bedrock Data Automation, include the input/output S3 buckets, Lambda function to invoke BDA for insights
 
 - `deployment/stacks/claims_review_stack/aurora_postgres.py` - Aurora Postgres database resources for the claims review database including, aurora cluster, database and initial schema creation
 
@@ -365,7 +364,7 @@ The `claims-review` stack has the following main source code files associated wi
   
   - `deployment/lambda/claims_review/create_vector_index` - Function to create the vector index as part of CDK deployment
   
-  - `deployment/lambda/claims_review/datasource_sync` - Function to trigger Bedrock Knowledge Base datasource sync as new documents are uploaded to the backing datasource s3 bucket
+  - `deployment/lambda/claims_review/datasource_sync` - Function to trigger Bedrock Knowledge Base datasource sync as new documents are uploaded to the backing datasource S3 bucket
   
   - `deployment/lambda/claims_review/invoke_data_automation` - function to trigger the BDA insight job after a new claim form is submitted
 
@@ -382,7 +381,7 @@ To update stack resources -
 
 ## Cleanup  <a name="cleanup"></a>
  
-1. Ensure that the S3 Buckets for claims submission, claims review and claims Eoc are empty. Save any documents that you would like to retain in an alternate location.
+1. Ensure that the S3 Buckets for claims submission, claims review and claims EoC are empty. Save any documents that you would like to retain in an alternate location.
 
 2. Change to the `deployment` directory for the guidance repository
    ```

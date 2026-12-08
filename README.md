@@ -9,16 +9,16 @@ This solution uses the generative AI capabilities of Amazon Bedrock to:
 2. Extract content
 3. Process information using foundation models
 
-**Warning: This guidance was developed with the Public Preview of Bedrock Data Automation. With the expected GA launch of BDA, this codebase will need some minor changes to function correctly. The team behind this Solution Guidance is working on these code changes. This warning will be removed once the changes are tested and uploaded to this repo. **
+**Note: This guidance was developed with the Public Preview release of Amazon Bedrock Data Automation (BDA). BDA has since become generally available, and this guidance has not been revalidated against the generally available release.**
 
 <details>
-  <summary>Note on dataset and Acceptable End User Policy from the model provider</summary>
+  <summary>Note on dataset and Acceptable Use Policy from the model provider</summary>
 
 The dataset utilized in this guidance consists entirely of synthetic data. This artificial data is designed to mimic real-world information but does not contain any actual personal or sensitive information.
 
 For use cases related to finance and medical insurance as used in this guidance:
 
-Users must adhere to the model provider's Acceptable Use Policy at all times. This policy governs the appropriate use of the synthetic data and associated models, and compliance is mandatory.This synthetic data is provided for testing, development, and demonstration purposes only. It should not be used as a substitute for real data in making financial or medical decisions affecting individuals or organizations.
+Users must adhere to the model provider's Acceptable Use Policy at all times. This policy governs the appropriate use of the synthetic data and associated models, and compliance is mandatory. This synthetic data is provided for testing, development, and demonstration purposes only. It should not be used as a substitute for real data in making financial or medical decisions affecting individuals or organizations.
 By using this dataset and guidance, you acknowledge that you have read, understood, and agree to comply with all applicable terms, conditions, and policies set forth by the model provider.
 
 </details>
@@ -38,7 +38,7 @@ By using this dataset and guidance, you acknowledge that you have read, understo
   - [Cost Estimation](#cost-estimation)
     - [Cost Breakdown](#cost-breakdown)
       - [Flow A: Lending Flow](#flow-a-lending-flow)
-      - [Flow B:](#flow-b)
+      - [Flow B: Claims Review](#flow-b-claims-review)
   - [Important Notes](#important-notes)
     - [Data Usage](#data-usage)
     - [Regional Availability](#regional-availability)
@@ -87,8 +87,8 @@ By using this dataset and guidance, you acknowledge that you have read, understo
 2. [Process claims](deployment/docs/b_claims_review_02_run_flow.md)
 
 ## Cost Estimation
-- Approximate cost: The Lending Flow will cost $42 month for 1,000 pages (US-West-2 Region, December 2024)
-- Approximate cost: The Claims Review Flow will cost $579 month for 1,000 pages (US-West-2 Region, December 2024)
+- Approximate cost: The Lending Flow will cost $42 per month for 1,000 pages (US-West-2 Region, December 2024)
+- Approximate cost: The Claims Review Flow will cost $579 per month for 1,000 pages (US-West-2 Region, December 2024)
 - Recommend setting up [AWS Budget](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 
 ### Cost Breakdown
@@ -105,14 +105,14 @@ Below you can see the estimated costs of the guidance solution and the assumptio
 | Amazon Simple Storage Service (S3)                                   | S3 Standard storage (10 GB per month)                                             | $ 0.24     |
 
 
-#### Flow B: 
+#### Flow B: Claims Review
 
 | AWS service                                                          | Dimensions                                                                                                                                                                                                                              | Cost [USD]      |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
 | Amazon Bedrock Data Automation                                       | 1,000 documents (each 1 page) processed with Bedrock Data Automation                                                                                                                                                                    | $ 40            |
 | Amazon Bedrock Knowledge Bases - Embeddings (Titan Text Embeddings v2) | 100 documents, each 10MB of text, Total 1GB, ingested once                                                                                                                                                                              | $ 17  (one-time) |
 | Amazon Bedrock Knowledge Bases - OpenSearch Serverless                 | Minimum OCU: 1, Expected OCU hours per day: 24                                                                                                                                                                                          | $ 350           |
-| Amazon Bedrock Agent - Titan Text Premier                            | 1,000 documents (each 2 pages), each flow requiring 5 agent steps with each 3.5K input tokens, 200 output tokens, total: input tokens 17.5K x 1000 documents (8.75 USD), output tokens: 1K x 1000 documents (1.50 USD), $0.0005	$0.0015 | $ 10.25         |
+| Amazon Bedrock Agent - Titan Text Premier                            | 1,000 documents (each 2 pages), each flow requiring 5 agent steps with each 3.5K input tokens, 200 output tokens, total: input tokens 17.5K x 1000 documents (8.75 USD), output tokens: 1K x 1000 documents (1.50 USD). Prices: $0.0005 per 1K input tokens, $0.0015 per 1K output tokens | $ 10.25         |
 | AWS Lambda                                                           | 3,000 requests per month on x86 with 512 MB ephemeral storage, 30s execution time                                                                                                                                                       | $ 0.19          |
 | Amazon EventBridge                                                   | 1 million events                                                                                                                                                                                                                        | $ 1.00          |
 | Amazon Simple Storage Service (S3)                                   | S3 Standard storage (10 GB per month)                                                                                                                                                                                                   | $ 0.24     |

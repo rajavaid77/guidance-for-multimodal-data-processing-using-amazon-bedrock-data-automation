@@ -8,33 +8,33 @@ To create a blueprint, you need to obtain a sample CMS 1500 filled form. You can
 
 ## Step 2: Navigate to Bedrock Data Automation and Trigger Blueprint Generation
 
-1. Navigate to the AWS Console
+1. Navigate to the [AWS Management Console](https://console.aws.amazon.com/)
 2. Search for "Bedrock" in the "Services" search bar and choose 'Amazon Bedrock' in the search results
-3. In the Bedrock console, choose on the "Custom output setup" menu under Data Automation
+3. In the Bedrock console, choose the "Custom output setup" menu under Data Automation
    ![navigate_custom_output_setup][screenshot_nav_to_custom_output_setup]
 
-3. In the Custom output setup screen, choose on "Create Blueprint"
+4. In the Custom output setup screen, choose "Create Blueprint"
    ![navigate_create_blueprint][screenshot_nav_to_create_blueprint]
 
-4. In the Create blueprint screen, select upload from computer, then `Choose file`.
+5. In the Create blueprint screen, select upload from computer, then `Choose file`.
    ![create_blueprint_view][screenshot_create_blueprint_view]
 
-5. Browse to the sample CMS 1500 form at `assets/data/claims_review/cms_1500/sample1_cms-1500-P.pdf` in your clone of the repo in your local computer, then select the file and choose open.
+6. Browse to the sample CMS 1500 form at `assets/data/claims_review/cms_1500/sample1_cms-1500-P.pdf` in your clone of the repo in your local computer, then select the file and choose open.
 
-6. Verify the document preview and choose `Upload`. If you see a `Create bucket confirmation` then choose `Confirm` to confirm creation of bucket.  BDA creates an S3 bucket in your AWS Account. This would be used to store user assets
+7. Verify the document preview and choose `Upload`. If you see a `Create bucket confirmation` then choose `Confirm` to confirm creation of bucket.  BDA creates an Amazon S3 bucket in your AWS Account. This would be used to store user assets
    ![upload_blueprint_sample][screenshot_upload_blueprint_view]
 
-7. Once the sample is uploaded, the Generate Blueprint button is enabled. You can optionally provide a prompt to create a blueprint.  If you do not provide a prompt the Blueprint prompt AI will instead generate one.
+8. Once the sample is uploaded, the Generate Blueprint button is enabled. You can optionally provide a prompt to create a blueprint.  If you do not provide a prompt the Blueprint prompt AI will instead generate one.
    ![screenshot_blueprint_prompt][screenshot_blueprint_prompt]
 
-8. Choose on `Generate Blueprint` to start the BDA blueprint creation process. BDA will analyze the sample document to find any matching blueprint from sample blueprints global catalog 
+9. Choose `Generate Blueprint` to start the BDA blueprint creation process. BDA will analyze the sample document to find any matching blueprint from sample blueprints global catalog 
    ![screenshot_generate_blueprint][screenshot_generate_blueprint]
 
-9. When BDA has no matches from global catalog, BDA presents a `Create a blueprint` pop-up. In the pop-up box, under `Blueprint name`, Enter `claims-review-cms-1500` and choose `Create Blueprint` to start the BDA job to extract keys, values from the sample document to create a blueprint.
+10. When BDA has no matches from global catalog, BDA presents a `Create a blueprint` pop-up. In the pop-up box, under `Blueprint name`, Enter `claims-review-cms-1500` and choose `Create Blueprint` to start the BDA job to extract keys, values from the sample document to create a blueprint.
    ![name_blueprint][screenshot_name_blueprint]
 
 > [!Important]
->By default the claims review stack uses the blueprint name `claims-review-cms-1500`. To use another name you would need to use add a `blueprint_name:<<your_chosen_blueprint_name` to the --context parameter when running the `cdk deploy` command for the stack. See [Customize Stack Parameters](b_claims_review_01_deploy.md#customize_stack_parameters)
+>By default the claims review stack uses the blueprint name `claims-review-cms-1500`. To use another name you would need to add a `blueprint_name:<<your_chosen_blueprint_name` to the --context parameter when running the `cdk deploy` command for the stack. See [Customize Stack Parameters](b_claims_review_01_deploy.md#customize_stack_parameters)
 
 
 ## Step 3: Review and Refine the Blueprint
@@ -45,7 +45,7 @@ To create a blueprint, you need to obtain a sample CMS 1500 filled form. You can
    - Diagnosis Codes
    - Service Lines (potentially multiple)
 > [!Note]
->Your `Extractions` output may vary depending on if your entered a `Blueprint prompt` or based on the `AI Generated prompt for the current blueprint` 
+>Your `Extractions` output may vary depending on if you entered a `Blueprint prompt` or based on the `AI Generated prompt for the current blueprint` 
 
 
    ![Extracted_fields][screenshot_extracted_fields]
@@ -62,7 +62,7 @@ To create a blueprint, you need to obtain a sample CMS 1500 filled form. You can
 
 4. You can also return to the blueprint at a later time to view and make adjustments.
  - From the Amazon Bedrock console, Choose `Custom output setup`-> `Custom Blueprints` to view a list of blueprints created by you. 
- - Choose on the blueprint name to view blueprint details. 
+ - Choose the blueprint name to view blueprint details. 
  ![View_Blueprint][screenshot_blueprint_view]
  - `Upload` a sample document and `Generate result` to see `Extraction` result
  ![Generate_results][screenshot_generate_results]

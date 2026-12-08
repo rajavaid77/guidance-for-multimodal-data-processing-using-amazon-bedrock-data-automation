@@ -1,16 +1,14 @@
 # Deploy an Event-Driven BDA Pipeline for Lending Flow with S3, EventBridge and Lambda
 
-This project implements an event-driven architecture using S3, EventBridge, and Lambda functions using AWS CDK.
+This project implements an event-driven architecture using Amazon S3, Amazon EventBridge, and AWS Lambda functions using AWS CDK.
 
 ## Architecture Overview
 
 The project sets up:
 - An S3 bucket with specific prefixes (samples/, documents/, samples-output/, documents-output/)
-- EventBridge rules to monitor S3 events
-- Three Lambda functions for processing files:
-  - Samples Processor: Processes files in samples/
+- An EventBridge rule to monitor S3 events for the documents/ prefix
+- A Lambda function for processing files:
   - Documents Processor: Processes files in documents/
-  - Post Processor: Processes files in output directories
 
 ## Prerequisites
 
@@ -61,7 +59,7 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-3. Go to the `layer` directory and install lambda layer dependencies into the `python` subdirectory:
+3. Go to the `layer` directory and install Lambda layer dependencies into the `python` subdirectory:
 ```
 cd lambda/lending_flow/layer/
 pip install -r requirements.txt --target python
@@ -88,25 +86,16 @@ cdk deploy  # Deploy stack
 ```
 
 ## Lambda Functions
-The stack deploys three lambda functions as decribe below
-
-### Samples Processor
-- Triggered by files uploaded to `samples/` prefix
-- Processes sample files
-- Outputs results to `samples-output/` prefix
+The stack deploys one Lambda function, as described below. The `samples/` and `samples-output/` prefixes are created, but the stack attaches no processing to them.
 
 ### Documents Processor
 - Triggered by files uploaded to `documents/` prefix
-- Processes document files
+- Starts a BDA job for the uploaded file
 - Outputs results to `documents-output/` prefix
-
-### Post Processor
-- Triggered by files created in either output prefix
-- Performs final processing on output files
 
 ## Deployment Validation
 
-* Open CloudFormation console and verify the status of the template with the name starting with lending-flow.
+* Open the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation) and verify the status of the template with the name starting with lending-flow.
 
 ## Useful Commands
 
@@ -130,15 +119,13 @@ cdk destroy
 
 ## Environment Variables
 
-Each Lambda function uses the following environment variables:
+The Lambda function uses the following environment variables:
 
 ```python
-# Samples/Documents Processor
-BUCKET_NAME     # S3 bucket name
-OUTPUT_PREFIX   # Output directory prefix
-
-# Post Processor
-BUCKET_NAME     # S3 bucket name
+# Documents Processor
+TARGET_BUCKET_NAME    # S3 bucket name
+DATA_PROJECT_NAME     # Optional: BDA project name (set from the data_project_name context value)
+BDA_RUNTIME_ENDPOINT  # Optional: BDA runtime endpoint (set from the bda_runtime_endpoint context value)
 ```
 
 ## Security

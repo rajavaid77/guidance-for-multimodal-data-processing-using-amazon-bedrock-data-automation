@@ -1,7 +1,7 @@
 # Agentic CMS-1500 Claims Processing (v2)
 
 Multi-agent claims review for CMS-1500 professional claims and their supporting evidence, built with
-**Amazon Bedrock Data Automation** (extraction), **Strands Agents** (agent framework) and **Amazon Bedrock AgentCore**
+**Amazon Bedrock Data Automation (BDA)** (extraction), **Strands Agents** (agent framework) and **Amazon Bedrock AgentCore**
 (Runtime, Gateway, Identity, Memory, Observability). It runs as a separate stack next to the original `claims-review`
 guidance in `../deployment` and shares nothing with it.
 
@@ -12,16 +12,16 @@ editable diagram: [`c_agentic_claims_mvp_architecture.drawio`](../assets/archite
 
 ## How it works
 
-1. A provider signs in to the **Provider Portal** (Amplify Hosting, Cognito with MFA), uploads a CMS-1500 and
-   evidence through pre-signed S3 URLs and submits the claim.
-2. The `submit.json` marker triggers the **Step Functions** workflow through EventBridge.
+1. A provider signs in to the **Provider Portal** (AWS Amplify Hosting, Amazon Cognito with MFA), uploads a CMS-1500 and
+   evidence through pre-signed Amazon S3 URLs and submits the claim.
+2. The `submit.json` marker triggers the **AWS Step Functions** workflow through Amazon EventBridge.
 3. **BDA** splits and classifies every document and extracts fields with confidence scores, using four blueprints:
    CMS-1500, medical record, lab/imaging report and primary payer EOB.
 4. The workflow assembles a claim case and invokes the **Strands supervisor** on **AgentCore Runtime**. The supervisor
    calls four specialist agents in order:
    - **Validation** (Haiku): codes, NPIs, totals, duplicates.
    - **Eligibility** (Haiku): member, coverage on dates of service, COB.
-   - **Clinical Review** (Sonnet): claim vs. evidence, medical necessity, plan coverage from the **Knowledge Base**
+   - **Clinical Review** (Sonnet): claim versus evidence, medical necessity, plan coverage from the **Knowledge Base**
      on **S3 Vectors**, with citations.
    - **Adjudication** (Sonnet): line decisions with CARC/RARC codes.
 
@@ -61,10 +61,10 @@ editable diagram: [`c_agentic_claims_mvp_architecture.drawio`](../assets/archite
 
 | Path | Contents |
 |------|----------|
-| `infra/` | CDK (Python) app, stack `agentic-claims-v2`; Lambda handlers in `infra/lambdas/`; tests in `infra/tests/` |
+| `infra/` | CDK (Python) app, stack `agentic-claims-v2`; AWS Lambda handlers in `infra/lambdas/`; tests in `infra/tests/` |
 | `agents/` | Strands multi-agent app (container for AgentCore Runtime), prompts, unit tests |
 | `web/` | React + Vite + Amplify UI single-page app (provider and examiner areas) |
-| `db/` | Aurora PostgreSQL schema and demo seed data |
+| `db/` | Amazon Aurora PostgreSQL schema and demo seed data |
 | `blueprints/` | BDA custom blueprints |
 | `scripts/` | `create_user.sh`, `load_policy_docs.sh` |
 
@@ -140,7 +140,7 @@ cd v2/scripts
   - The `save_decision` tool only writes to claims currently in `AGENT_REVIEW`.
 - **Data:**
   - Aurora sits in isolated subnets with no ingress and is reached only through the RDS Data API.
-  - S3 buckets block public access, require TLS, are versioned and use the customer-managed KMS key; pre-signed
+  - S3 buckets block public access, require TLS, are versioned and use the customer-managed AWS Key Management Service (AWS KMS) key; pre-signed
     URLs expire after 5 minutes.
 - **No PHI in logs:**
   - Step Functions logs at ERROR level without execution data.

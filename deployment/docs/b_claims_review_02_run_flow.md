@@ -2,15 +2,15 @@
 
 In the second flow, we will submit documents that will be processed and the extracted contents stored in an Amazon Bedrock Knowledge Base, to create a Retrieval Augmented Generation (RAG) database.  We will then build a Bedrock Agent to process an insurance claim. The agent will use Generative AI to determine the eligibility of the claim, and update the claims database.
 
-You have now completed the install and setup of the solution to process Insurance Claims. Our deployed solution has the components shown. If you have not completed this step, please go back and [Deploy an Event-Driven BDA Pipeline for Lending Flow with S3, EventBridge and Lambda](https://github.com/aws-solutions-library-samples/guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation/blob/main/deployment/docs/b_claims_review_01_deploy.md) before proceeding. 
+You have now completed the install and setup of the solution to process Insurance Claims. Our deployed solution has the components shown. If you have not completed this step, go back and complete the [Claims Review Bedrock Agent Stack Documentation](https://github.com/aws-solutions-library-samples/guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation/blob/main/deployment/docs/b_claims_review_01_deploy.md) deployment guide before proceeding. 
 
 <img alt="Claims review architecture: S3, Bedrock Data Automation, Bedrock Agent, Knowledge Base, Aurora" src="../../assets/architectures/b_claims_review_architecture.png" width="800" />
 
 
-BDA is a generative-AI powered capability of Amazon Bedrock that enables you to automate your end-to-end Intelligent Document Processing (IDP) workflows quickly, accurately and at scale. A blueprint is a structural representation of your desired output for a specific document type (e.g. invoices, drivers licenses or IRS form 1099-INT). We then feed new unseen documents into the solution, for BDA to detect the document type, apply the correct blueprint and send the extracted results for downstream processing.
+Amazon Bedrock Data Automation (BDA) is a generative AI-powered capability of Amazon Bedrock that is designed to help you automate your end-to-end Intelligent Document Processing (IDP) workflows quickly, accurately and at scale. A blueprint is a structural representation of your desired output for a specific document type (for example, invoices, driver's licenses or IRS form 1099-INT). We then feed new unseen documents into the solution, for BDA to detect the document type, apply the correct blueprint and send the extracted results for downstream processing.
 
-## Adding Content to the Insurance EOC Knowledge Base
-We now need to populate the knowledge base with the content from our claims Evidence of Coverage documents. There are sample documents available in the path `assets/data/claims_review/eoc`.  We can use the claims-cli command-line interface add these document to the claims EOC knowledge base.
+## Adding Content to the Insurance EoC Knowledge Base
+We now need to populate the knowledge base with the content from our claims Evidence of Coverage documents. There are sample documents available in the path `assets/data/claims_review/eoc`.  We can use the claims-cli command-line interface to add these documents to the claims EoC knowledge base.
 
 More details - [Sync your data with your Amazon Bedrock knowledge base][Sync_your_data_with_your_Amazon_Bedrock_knowledge_base]
 
@@ -18,9 +18,9 @@ More details - [Sync your data with your Amazon Bedrock knowledge base][Sync_you
 > [!Note]
 >Before continuing: 
 1. Ensure you are in the root directory of this repository which is `guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation`
-2. Ensure you have the python virtual environment still active. See [Create and activate a virtual environment](./b_claims_review_01_deploy.md#create_env)
+2. Ensure you have the python virtual environment still active. See [Create and activate a virtual environment](./b_claims_review_01_deploy.md#create_venv)
 
-Run the following commands to add each of the EoC documents to S3 and start the ingestion process
+Run the following commands to add each of the EoC documents to Amazon S3 and start the ingestion process
 ```
  ./claims-cli.sh upload-eoc-document --file assets/data/claims_review/eoc/Evidence_of_Coverage_-_AnyHealth_Standard.pdf
  ./claims-cli.sh upload-eoc-document --file assets/data/claims_review/eoc/Evidence_of_Coverage_-_AnyHealth_Plus.pdf
@@ -30,20 +30,20 @@ Run the following commands to add each of the EoC documents to S3 and start the 
 The output shows the Ingestion process starting and completing.
 ![Claims EoC Ingestion][screenshot_claims_eoc_ingestion]
 
-## Accessing the Insurance EOC Knowledge Base
+## Accessing the Insurance EoC Knowledge Base
 
-In this step, we will use Bedrock in the AWS Console to view and access the Insurance EOC Knowledge Base. We will use the console to issue prompts 
+In this step, use the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock) to view and access the Insurance EoC Knowledge Base and to issue prompts.
 
-1. Open the Amazon Bedrock Console and Choose on `Knowledge Bases` under `Builder Tools` in the the sidebar to navigate to the Knowledge Bases view
+1. Open the Amazon Bedrock Console and choose `Knowledge Bases` under `Builder Tools` in the sidebar to navigate to the Knowledge Bases view
 ![Navigate to Knowledge Base Page][screenshot_view_kb]
 
-2. In the Knowledge Bases view, select the Knowledge Base named `claims-eoc-kb` and choose on `Test Knowledge Base`
+2. In the Knowledge Bases view, select the Knowledge Base named `claims-eoc-kb` and choose `Test Knowledge Base`
 ![Test Knowledge Base][screenshot_test_kb]
 
 3. In the `Test Knowledge Base` pane on the right side of the page, Choose Select model, select a model of choice from the available models and Choose Apply.
 
 > [!Note]
-> Choose the model of your choice and please follow the model provider acceptable end user policy. Results will vary based on the foundational model chosen
+> Choose the model of your choice and follow the model provider's Acceptable Use Policy. Results will vary based on the foundational model chosen
 ![Select Mode to Test Knowledge Base][screenshot_select_model]
 
 
@@ -59,18 +59,18 @@ In this step, we will use Bedrock in the AWS Console to view and access the Insu
     ![KB_Response][screenshot_kb_response]
 
 
-## Processing of a Medical Insurance Claims
+## Processing a Medical Insurance Claim
 
-We will now submit a new lending application to BDA. BDA will process the insurance claim, and check for coverage against the EOC documents in the Knowledge Base. 
+We will now submit a new medical insurance claim to BDA. BDA will process the insurance claim, and check for coverage against the EoC documents in the Knowledge Base. 
 
-We can use the claims-cli again to do this. A few sample claims forms are available in `assets/data/claims_review/cms_155`
+We can use the claims-cli again to do this. A few sample claims forms are available in `assets/data/claims_review/cms_1500`
 
 1. Upload a claim form using the cli. Keep a note of the `claim-reference-id` in the output 
  ```
  ./claims-cli.sh submit-claim --file assets/data/claims_review/cms_1500/sample1_cms-1500-P.pdf 
 
  ```
-When the form is succesfully uploaded, the cli outputs a success mesage with a unique `claim reference id`
+When the form is successfully uploaded, the cli outputs a success message with a unique `claim reference id`
 
 ![Claim Submitted][screenshot_claim_submitted]
 
@@ -80,7 +80,7 @@ When the form is succesfully uploaded, the cli outputs a success mesage with a u
   ```bash
   ./claims-cli.sh view-claim-output --claim-reference-id <<claim_reference_id_from_step1_output>>
   ```
-An example output (screenshot below) of the command lists the summary of the automate review performed by the Bedrock Agent
+An example output (screenshot below) of the command lists the summary of the automated review performed by the Bedrock Agent
 
 
 > [!Note]
@@ -101,9 +101,9 @@ An example output (screenshot below) of the command lists the summary of the aut
 ### Error: Claim output not found for claim reference ID: <<claim_reference_id>>. Please try again later when trying to view claim output in [Step 2](#step2_claimreview)
 This means an error in the claims review process. We can look at CloudWatch Logs to identify the root cause of the error
 
-1. View and analyse log stream for the BDA invoke automation lambda function for any errors
-2. View and analyse log stream logs for the BDA invoke claim verification lambda function for any errors
-3. View and analyse log stream logs for the Bedrock Agent Actions lambda function for any errors
+1. View and analyse log stream for the BDA invoke automation AWS Lambda function for any errors
+2. View and analyse log stream logs for the BDA invoke claim verification Lambda function for any errors
+3. View and analyse log stream logs for the Bedrock Agent Actions Lambda function for any errors
 
 
 

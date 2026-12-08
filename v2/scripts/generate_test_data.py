@@ -952,7 +952,7 @@ def make_insurance_card(path: Path) -> None:
     c.rect(x0, yb + ch - 36, cw, 20, fill=1, stroke=0)
     lines = [
         "Member services (24/7): 1-800-555-0100       TTY: 711",
-        "Provider services / eligibility: 1-800-555-0101       Prior authorization: 1-800-555-0102",
+        "Provider services / eligibility: 1-800-555-0101       Prior authorization: 1-800-555-0102",  # nosemgrep: generic.secrets.gitleaks.generic-api-key  # gitleaks:allow (fake 555 test phone numbers)
         "Submit medical claims to: AnyHealth Claims, P.O. Box 0000, Any City, CA 11111",
         "Electronic payer ID: 00000       Website: www.example.com",
         "Pharmacy help desk: 1-800-555-0103       Behavioral health: 1-800-555-0104",

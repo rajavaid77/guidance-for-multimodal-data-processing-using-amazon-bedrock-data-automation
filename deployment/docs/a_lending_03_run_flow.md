@@ -1,24 +1,24 @@
 # Instructions For Using Blueprints To Process Loan Applications
 
-You have now completed the install and setup of the solution to process Loan Applications. Our deployed solution has the components shown. If you have not completed this step, please go back and complete the deployment steps for [Lending Flow: Deploy an Event-Driven BDA Pipeline with S3, EventBridge and Lambda](https://github.com/aws-solutions-library-samples/guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation/blob/main/deployment/docs/a_lending_01_deployment.md) before proceeding. 
+You have now completed the install and setup of the solution to process Loan Applications. Our deployed solution has the components shown. If you have not completed this step, go back and complete the deployment steps for [Lending Flow: Deploy an Event-Driven BDA Pipeline with S3, EventBridge and Lambda](https://github.com/aws-solutions-library-samples/guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation/blob/main/deployment/docs/a_lending_01_deployment.md) before proceeding. 
 
 <img alt="Lending flow architecture: S3 upload, EventBridge, Lambda, and Bedrock Data Automation" src="../../assets/architectures/a_lending_flow_architecture.png" width="800" />
 
-After installing, we used BDA in the AWS Management Console to access five sample blueprints we need for processing loan applications. We then add a new blueprints for a Homeowners Insurance Application form. If you have not completed this step, please go back and follow [Instructions to create a Blueprint Via the AWS Console](https://github.com/aws-solutions-library-samples/guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation/blob/main/deployment/docs/a_lending_02_setup_blueprints.md)
+After installing, we used Amazon Bedrock Data Automation (BDA) in the [AWS Management Console](https://console.aws.amazon.com/) to access five sample blueprints we need for processing loan applications. We then added a new blueprint for a Homeowners Insurance Application form. If you have not completed this step, go back and follow [Instructions to create a Blueprint Via the AWS Console](https://github.com/aws-solutions-library-samples/guidance-for-multimodal-data-processing-using-amazon-bedrock-data-automation/blob/main/deployment/docs/a_lending_02_setup_blueprints.md)
 
-BDA is a generative-AI powered capability of Amazon Bedrock that enables you to automate your end-to-end Intelligent Document Processing (IDP) workflows quickly, accurately and at scale. A blueprint is a structural representation of your desired output for a specific document type (e.g. invoices, drivers licenses or IRS form 1099-INT). We then feed new unseen documents into the solution, for BDA to detect the document type, apply the correct blueprint and send the extracted results for downstream processing.
+BDA is a generative AI-powered capability of Amazon Bedrock that is designed to help you automate your end-to-end Intelligent Document Processing (IDP) workflows quickly, accurately and at scale. A blueprint is a structural representation of your desired output for a specific document type (for example, invoices, driver's licenses or IRS form 1099-INT). We then feed new unseen documents into the solution, for BDA to detect the document type, apply the correct blueprint and send the extracted results for downstream processing.
 
 ## Running the Guidance - Processing of a Lending Application Package
 
 ### Sample A
 
 Steps:
-1. Upload a [lending_package_w2.pdf](../../assets/data/lending_package_w2.pdf) to the S3 input bucket, e.g. similar to this `lending-flow-bucket43879c71-heddfpqsgwfj/documents/lending_package_w2.pdf`
-2. Check for results in the S3 output bucket, e.g. similar like `lending-flow-bucket43879c71-heddfpqsgwfj/documents-output/`.
+1. Upload a [lending_package_w2.pdf](../../assets/data/lending_package_w2.pdf) to the Amazon S3 input bucket, similar to this `lending-flow-bucket43879c71-heddfpqsgwfj/documents/lending_package_w2.pdf`
+2. Check for results in the S3 output bucket, similar to `lending-flow-bucket43879c71-heddfpqsgwfj/documents-output/`.
 
 You can use the command below to copy the BDA result.
 ```bash
-# Lets get the bucket name of your deployment
+# Let's get the bucket name of your deployment
 bucket_name=$(aws s3api list-buckets --query 'Buckets[?starts_with(Name, `lending-flow-bucket`)].[Name]' --output text)
 
 # First, get the matching keys and format them for copying
@@ -38,22 +38,22 @@ We will now submit a new lending application to BDA. The workflow will process t
 
 1.  An Earning Statement (Pay Stub)
 2.  A Check
-3.  A drivers License
+3.  A driver's license
 4.  A Bank Statement
 5.  A W2 US Tax form
 6.  A Homeowners Insurance Application
 
 Steps:
-1. Upload a new [lending_package.pdf](../../assets/data/lending_package.pdf) to the S3 input bucket, e.g. similar to this `lending-flow-bucket43879c71-heddfpqsgwfj/documents/`
-2. Check for results in the S3 output bucket in the AWS console, e.g. similar to `lending-flow-bucket43879c71-heddfpqsgwfj/documents-output/`.  
+1. Upload a new [lending_package.pdf](../../assets/data/lending_package.pdf) to the S3 input bucket, similar to this `lending-flow-bucket43879c71-heddfpqsgwfj/documents/`
+2. Check for results in the S3 output bucket in the AWS Management Console, similar to `lending-flow-bucket43879c71-heddfpqsgwfj/documents-output/`.  
 
 You can use the command below to copy the BDA result.
 ```bash
 
-# Lets get the bucket name of your deployment
+# Let's get the bucket name of your deployment
 bucket_name=$(aws s3api list-buckets --query 'Buckets[?starts_with(Name, `lending-flow-bucket`)].[Name]' --output text)
 
-# Lets copy the results to our local directory
+# Let's copy the results to our local directory
 aws s3 cp --recursive s3://$bucket_name/documents-output/lending_package.pdf ./results_lending_package/
 ```
 3. List the local files:
@@ -79,15 +79,15 @@ Resulting in
 ./results_lending_package//9f5f5fdc-4d7f-4210-8b84-34e173ea5e8c/job_metadata.json
 ```
 
-4. Review each of the `result.json` that has been copied to your local directory. Each of them will contained the extracted and mapped information from a specific blueprint.
+4. Review each of the `result.json` that has been copied to your local directory. Each of them will contain the extracted and mapped information from a specific blueprint.
 
-If you have `jq` installed you can also run the following command to see a partial output of e.g. the first JSON file 
+If you have `jq` installed you can also run the following command to see a partial output of, for example, the first JSON file 
 
 ```bash
 find . -path "*/0/result.json" -exec jq '. | {matched_blueprint, document_class, split_document, inference_result} | with_entries(select(.value != null))' {} \;
 ```
  
-Below you can find an excerpt of how the result will look like for the Payslip blueprint.
+Below you can find an excerpt of what the result will look like for the Payslip blueprint.
 
 ```
 {
