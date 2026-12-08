@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 from typing import Any
@@ -41,7 +42,9 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     request = urllib.request.Request(
         deployment["zipUploadUrl"], data=archive, method="PUT", headers={"Content-Type": "application/zip"}
     )
-    with urllib.request.urlopen(request, timeout=120) as resp:  # noqa: S310 - Amplify-issued pre-signed HTTPS URL
+    if urllib.parse.urlparse(deployment["zipUploadUrl"]).scheme != "https":
+        raise ValueError("Amplify zipUploadUrl must be https")
+    with urllib.request.urlopen(request, timeout=120) as resp:  # nosec B310 - Amplify-issued URL, https validated above
         if resp.status >= 300:
             raise RuntimeError(f"Upload failed with HTTP {resp.status}")
     job_id = deployment["jobId"]
